@@ -6,13 +6,13 @@
     <meta property="og:site_name" content="TOKIYORI cafe">
     <title>銚子 ランチ・海が見えるカフェ｜トキヨリカフェ (TOKIYORI cafe) 外川</title>
     <link rel="alternate" hreflang="ja" href="https://choshibando.github.io/tokiyori_cafe/" />
-　　<link rel="alternate" hreflang="zh-Hant-TW" href="https://choshibando.github.io/tokiyori_cafe/zh-tw/" />
-　　<link rel="alternate" hreflang="x-default" href="https://choshibando.github.io/tokiyori_cafe/" />
-　　<meta name="description" content="千葉県銚子市外川の海が見えるカフェ「TOKIYORI cafe（トキヨリカフェ）」。ランチ（11:00〜14:00）は小麦粉不使用のグルテンフリー・テルキーマカレーや週替わりパスタが人気。全席禁煙・専用駐車場4台完備。波音とこだわりのコーヒーをどうぞ。">
+    <link rel="alternate" hreflang="zh-Hant-TW" href="https://choshibando.github.io/tokiyori_cafe/zh-tw/" />
+    <link rel="alternate" hreflang="x-default" href="https://choshibando.github.io/tokiyori_cafe/" />
+    <meta name="description" content="千葉県銚子市外川の海が見えるカフェ「TOKIYORI cafe（トキヨリカフェ）」。ランチ（11:00〜14:00）は小麦粉不使用のグルテンフリー・テルキーマカレーや週替わりパスタが人気。全席禁煙・専用駐車場4台完備。波音とこだわりのコーヒーをどうぞ。">
 
-　　<!-- SNSシェア時の見栄え（OGP）も合わせて揃える場合 -->
-　　<meta property="og:title" content="銚子 ランチ・海が見えるカフェ｜トキヨリカフェ (TOKIYORI cafe) 外川">
-　　<meta property="og:description" content="銚子・外川の海が見えるカフェ。ランチ（11:00〜14:00）はグルテンフリーカレーや週替わりパスタをご用意。全席禁煙・専用駐車場4台完備。">
+    <!-- SNSシェア時の見栄え（OGP）も合わせて揃える場合 -->
+    <meta property="og:title" content="銚子 ランチ・海が見えるカフェ｜トキヨリカフェ (TOKIYORI cafe) 外川">
+    <meta property="og:description" content="銚子・外川の海が見えるカフェ。ランチ（11:00〜14:00）はグルテンフリーカレーや週替わりパスタをご用意。全席禁煙・専用駐車場4台完備。">
     <meta name="google-site-verification" content="N9OHF32uV0H9a1mxE8onWMpJQ_134usy-f1TGC68eV4" />
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,6 +56,11 @@
         details > summary::-webkit-details-marker {
             display: none;
         }
+        .filter-btn.active {
+            background-color: #1A2E40;
+            color: #FFFFFF;
+            border-color: #1A2E40;
+        }
     </style>
 </head>
 <body class="font-serif bg-brand-light text-brand-navy antialiased selection:bg-brand-accent selection:text-white">
@@ -72,19 +77,20 @@
                     <a href="#story" class="hover:text-brand-accent transition" data-ja="想い" data-zh="品牌故事">想い</a>
                     <a href="#owner-activity" class="hover:text-brand-accent transition" data-ja="台湾での活動" data-zh="台灣演唱">台湾での活動</a>
                     <a href="#menu" class="hover:text-brand-accent transition" data-ja="メニュー" data-zh="菜單">メニュー</a>
+                    <a href="#coffee-guide" class="hover:text-brand-accent transition" data-ja="珈琲案内" data-zh="咖啡指南">珈琲案内</a>
                     <a href="#event" class="hover:text-brand-accent transition" data-ja="営業日・イベント" data-zh="營業日・活動">営業日・イベント</a>
                     <a href="#hotel" class="hover:text-brand-accent transition" data-ja="2階の宿" data-zh="2樓住宿">2階の宿</a>
                     <a href="#access" class="hover:text-brand-accent transition" data-ja="地図・駐車場" data-zh="交通・停車">地図・駐車場</a>
-                    <a href="./zh-tw/" class="border border-current px-3 py-1 rounded-full text-xs tracking-widest hover:bg-brand-accent hover:border-brand-accent hover:text-white transition">
-  　　　　　　　　　  繁體中文
-　　　　　　　　　　　</a>
+                    <button type="button" id="lang-toggle" class="border border-white/60 text-white px-3 py-1 rounded-full text-xs tracking-widest hover:bg-brand-accent hover:border-brand-accent hover:text-white transition cursor-pointer">
+                        繁體中文
+                    </button>
                 </nav>
 
-                <a href="./zh-tw/" class="md:hidden border border-white/60 text-white px-2.5 py-1 rounded-full text-[11px] tracking-widest hover:bg-brand-accent hover:border-brand-accent hover:text-white transition">
-    繁體中文
-　　　　　　　　　</a>
+                <button type="button" id="lang-toggle-mobile" class="md:hidden border border-white/60 text-white px-2.5 py-1 rounded-full text-[11px] tracking-widest hover:bg-brand-accent hover:border-brand-accent hover:text-white transition cursor-pointer">
+                    繁體中文
+                </button>
 
-                <button class="md:hidden text-white focus:outline-none" id="mobile-menu-btn" aria-label="メニューを開く">
+                <button type="button" class="md:hidden text-white focus:outline-none" id="mobile-menu-btn" aria-label="メニューを開く">
                     <i class="fa-solid fa-bars text-xl"></i>
                 </button>
             </div>
@@ -95,6 +101,7 @@
                 <a href="#story" class="py-3 hover:text-brand-accent" data-ja="想い" data-zh="品牌故事">想い</a>
                 <a href="#owner-activity" class="py-3 hover:text-brand-accent" data-ja="台湾での活動" data-zh="台灣演唱">台湾での活動</a>
                 <a href="#menu" class="py-3 hover:text-brand-accent" data-ja="メニュー" data-zh="菜單">メニュー</a>
+                <a href="#coffee-guide" class="py-3 hover:text-brand-accent" data-ja="珈琲案内" data-zh="咖啡指南">珈琲案内</a>
                 <a href="#event" class="py-3 hover:text-brand-accent" data-ja="営業日・イベント" data-zh="營業日・活動">営業日・イベント</a>
                 <a href="#hotel" class="py-3 hover:text-brand-accent" data-ja="2階の宿" data-zh="2樓住宿">2階の宿</a>
                 <a href="#access" class="py-3 hover:text-brand-accent" data-ja="地図・駐車場" data-zh="交通・停車">地図・駐車場</a>
@@ -125,6 +132,7 @@
             
             <div class="flex flex-col sm:flex-row gap-4 mt-10 w-full max-w-[240px] sm:max-w-none mx-auto sm:justify-center fade-in" style="transition-delay: 0.8s;">
                 <a href="#menu" class="border border-white/50 bg-brand-navy/40 hover:bg-brand-navy text-white px-6 py-3.5 sm:py-3 rounded shadow hover:shadow-lg tracking-widest text-sm transition duration-300 backdrop-blur-sm w-full sm:w-auto" data-ja="メニューを見る" data-zh="查看菜單">メニューを見る</a>
+                <a href="#coffee-guide" class="border border-brand-accent/70 bg-brand-accent/20 hover:bg-brand-accent text-white hover:text-brand-navy px-6 py-3.5 sm:py-3 rounded shadow hover:shadow-lg tracking-widest text-sm transition duration-300 backdrop-blur-sm w-full sm:w-auto" data-ja="珈琲案内" data-zh="咖啡指南">珈琲案内</a>
                 <a href="#access" class="border border-white/50 bg-white/10 hover:bg-white hover:text-brand-navy text-white px-6 py-3.5 sm:py-3 rounded shadow hover:shadow-lg tracking-widest text-sm transition duration-300 backdrop-blur-sm w-full sm:w-auto" data-ja="アクセス" data-zh="交通資訊">アクセス</a>
             </div>
         </div>
@@ -478,7 +486,7 @@
                             </div>
                         </div>
 
-                        <div class="grid md:grid-cols-2 gap-6 mb-8">
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
                             <div class="bg-white p-6 rounded border border-brand-sand flex flex-col justify-between shadow-sm">
                                 <div>
                                     <div class="flex justify-between items-start mb-2">
@@ -501,21 +509,23 @@
                             </div>
                         </div>
 
-                        <div class="bg-white p-6 rounded border border-brand-sand mb-8 shadow-sm">
-                            <h4 class="font-medium text-brand-navy text-base tracking-wide mb-2">
-                                <span data-ja="ディカフェ" data-zh="低咖啡因">ディカフェ</span> <span class="text-xs text-brand-gray font-light">Decafe</span>
-                            </h4>
+                        <div class="bg-brand-light p-6 rounded border border-brand-sand shadow-inner">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="font-medium text-brand-navy text-base tracking-wide">
+                                    <span data-ja="ディカフェ" data-zh="低咖啡因">ディカフェ</span> <span class="text-xs text-brand-gray font-light">Decafe</span>
+                                </h4>
+                            </div>
                             <p class="text-xs text-brand-gray font-light leading-relaxed mb-4"
                                data-ja="カフェインレスなので妊娠中の方、授乳中の方にもカフェインを気にせずコーヒーの豊かな香りとコクを存分に楽しんでいただけます！"
                                data-zh="低咖啡因配方，孕期或哺乳期的朋友也能無負擔享受咖啡的豐富香氣與醇厚！">
                                 カフェインレスなので妊娠中の方、授乳中の方にもカフェインを気にせず コーヒーの豊かな香りとコクを存分に楽しんでいただけます！
                             </p>
                             <div class="grid sm:grid-cols-2 gap-4 text-xs font-light text-brand-navy border-t border-brand-sand/60 pt-4">
-                                <div class="flex justify-between items-center bg-brand-light p-3 rounded">
-                                    <span data-ja="アイス / ホットコーヒー" data-zh="冰 / 熱低因咖啡">アイスコーヒー / ホットコーヒー</span>
+                                <div class="flex justify-between items-center bg-white p-3 rounded shadow-sm border border-brand-sand/50">
+                                    <span data-ja="アイスコーヒー / ホットコーヒー" data-zh="冰 / 熱低因咖啡">アイスコーヒー / ホットコーヒー</span>
                                     <span class="font-medium">¥600</span>
                                 </div>
-                                <div class="flex justify-between items-center bg-brand-light p-3 rounded">
+                                <div class="flex justify-between items-center bg-white p-3 rounded shadow-sm border border-brand-sand/50">
                                     <span data-ja="ラテ" data-zh="低因拿鐵">ラテ</span>
                                     <span class="font-medium">¥650</span>
                                 </div>
@@ -540,28 +550,28 @@
                         <div class="grid md:grid-cols-2 gap-6 mt-4">
                             <div class="bg-white p-6 rounded border border-brand-sand shadow-sm">
                                 <div class="flex justify-between items-start mb-2">
-                                    <h4 class="font-medium text-brand-navy text-base tracking-wide"><span data-ja="ダージリン" data-zh="大吉嶺紅茶">ダージリン</span> <span class="text-[10px] text-brand-gray font-light block">Darjeeling (Ice/Hot)</span></h4>
+                                    <h4 class="font-medium text-brand-navy text-base tracking-wide"><span data-ja="ダージリン" data-zh="大吉嶺紅茶">ダージリン</span> <span class="text-[10px] text-brand-gray font-light block">Darjeeling (Ice or hot)</span></h4>
                                     <span class="font-medium text-brand-navy mt-1">¥500</span>
                                 </div>
                                 <p class="text-xs text-brand-gray font-light" data-ja="疲労回復 / 美肌・アンチエイジング / 集中力アップ" data-zh="舒緩疲勞 / 美肌 / 提升專注力">疲労回復 / 美肌・アンチエイジング / 集中力アップ</p>
                             </div>
                             <div class="bg-white p-6 rounded border border-brand-sand shadow-sm">
                                 <div class="flex justify-between items-start mb-2">
-                                    <h4 class="font-medium text-brand-navy text-base tracking-wide"><span data-ja="アールグレイ" data-zh="伯爵紅茶">アールグレイ</span> <span class="text-[10px] text-brand-gray font-light block">Earl gray (Ice/Hot)</span></h4>
+                                    <h4 class="font-medium text-brand-navy text-base tracking-wide"><span data-ja="アールグレイ" data-zh="伯爵紅茶">アールグレイ</span> <span class="text-[10px] text-brand-gray font-light block">Earl gray (Ice or hot)</span></h4>
                                     <span class="font-medium text-brand-navy mt-1">¥500</span>
                                 </div>
                                 <p class="text-xs text-brand-gray font-light" data-ja="リラックス / ストレス解消 / 消化促進" data-zh="放鬆心情 / 紓解壓力 / 幫助消化">リラックス / ストレス解消 / 消化促進</p>
                             </div>
                             <div class="bg-white p-6 rounded border border-brand-sand shadow-sm">
                                 <div class="flex justify-between items-start mb-2">
-                                    <h4 class="font-medium text-brand-navy text-base tracking-wide"><span data-ja="ルイボスティー" data-zh="南非國寶茶">ルイボスティー</span> <span class="text-[10px] text-brand-gray font-light block">Rooibos tea (Ice/Hot)</span></h4>
+                                    <h4 class="font-medium text-brand-navy text-base tracking-wide"><span data-ja="ルイボスティー" data-zh="南非國寶茶">ルイボスティー</span> <span class="text-[10px] text-brand-gray font-light block">Rooibos tea (Ice or hot)</span></h4>
                                     <span class="font-medium text-brand-navy mt-1">¥500</span>
                                 </div>
                                 <p class="text-xs text-brand-gray font-light" data-ja="ノンカフェ / 血糖値、血圧サポート" data-zh="無咖啡因 / 健康維持">ノンカフェ / 血糖値、血圧サポート</p>
                             </div>
                             <div class="bg-white p-6 rounded border border-brand-sand shadow-sm">
                                 <div class="flex justify-between items-start mb-2">
-                                    <h4 class="font-medium text-brand-navy text-base tracking-wide"><span data-ja="トキヨリハーブティー" data-zh="TOKIYORI 原創花草茶">トキヨリハーブティー</span> <span class="text-[10px] text-brand-gray font-light block">Original Herbal tea (Ice/Hot)</span></h4>
+                                    <h4 class="font-medium text-brand-navy text-base tracking-wide"><span data-ja="トキヨリハーブティー" data-zh="TOKIYORI 原創花草茶">トキヨリハーブティー</span> <span class="text-[10px] text-brand-gray font-light block">Original Herbal tea (Ice or hot)</span></h4>
                                     <span class="font-medium text-brand-navy mt-1">¥550</span>
                                 </div>
                                 <p class="text-xs text-brand-gray font-light" data-ja="金木犀・レモングラス・ローズマリー・ペパーミント" data-zh="桂花・香茅・迷迭香・薄荷特調">金木犀・レモングラス・ローズマリー・ペパーミント</p>
@@ -611,6 +621,117 @@
                     </div>
                 </details>
 
+            </div>
+        </div>
+    </section>
+
+    <!-- 珈琲案内（COFFEE GUIDE） -->
+    <section id="coffee-guide" class="py-24 bg-brand-light px-6 border-t border-brand-sand">
+        <div class="container mx-auto max-w-5xl fade-in">
+            <div class="text-center mb-12">
+                <span class="text-brand-accent text-sm font-bold tracking-widest block mb-2 uppercase">COFFEE GUIDE</span>
+                <h2 class="text-3xl font-medium tracking-widest text-brand-navy mb-4" data-ja="珈琲案内" data-zh="咖啡指南">珈琲案内</h2>
+                <p class="text-sm text-brand-gray font-light max-w-2xl mx-auto leading-relaxed"
+                   data-ja="漁港前の景色、時間に寄り添う。それぞれの個性をもった珈琲たち。その日の気分やシーンに合わせて、あなただけの一杯を見つけてください。"
+                   data-zh="伴隨漁港前的風景與時光。每一款咖啡都有獨特個性，依當日心情與場景尋找專屬的一杯。">
+                    漁港前の景色、時間に寄り添う。それぞれの個性をもった珈琲たち。その日の気分やシーンに合わせて、あなただけの一杯を見つけてください。
+                </p>
+            </div>
+
+            <!-- 気分絞り込みボタン -->
+            <div class="flex flex-wrap justify-center gap-2 md:gap-3 mb-12" id="coffee-filters">
+                <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-full border border-brand-sand bg-white text-brand-navy text-xs tracking-widest transition cursor-pointer" data-ja="すべて見る" data-zh="全部顯示">すべて見る</button>
+                <button type="button" data-filter="standard" class="filter-btn px-4 py-2 rounded-full border border-brand-sand bg-white text-brand-navy text-xs tracking-widest transition hover:border-brand-accent cursor-pointer" data-ja="迷ったらこれ・ラテ" data-zh="經典推薦・拿鐵">迷ったらこれ・ラテ</button>
+                <button type="button" data-filter="morning" class="filter-btn px-4 py-2 rounded-full border border-brand-sand bg-white text-brand-navy text-xs tracking-widest transition hover:border-brand-accent cursor-pointer" data-ja="シャキッと・酸味" data-zh="提神・果酸">シャキッと・酸味</button>
+                <button type="button" data-filter="bitter" class="filter-btn px-4 py-2 rounded-full border border-brand-sand bg-white text-brand-navy text-xs tracking-widest transition hover:border-brand-accent cursor-pointer" data-ja="深煎り・苦味" data-zh="深焙・醇苦">深煎り・苦味</button>
+                <button type="button" data-filter="evening" class="filter-btn px-4 py-2 rounded-full border border-brand-sand bg-white text-brand-navy text-xs tracking-widest transition hover:border-brand-accent cursor-pointer" data-ja="一日の終わりに" data-zh="一日尾聲">一日の終わりに</button>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="coffee-cards-grid">
+                <div class="coffee-card bg-white p-8 rounded border border-brand-sand shadow-sm transition-all duration-300" data-tag="standard">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-brand-accent text-xs font-medium tracking-widest"><i class="fa-solid fa-star mr-1"></i> <span data-ja="迷ったらこれ" data-zh="首選推薦">迷ったらこれ</span></span>
+                        <span class="text-sm font-medium text-brand-navy">¥550</span>
+                    </div>
+                    <h4 class="font-medium text-brand-navy text-xl mb-1 tracking-wider">TOKIYORI BLEND</h4>
+                    <p class="text-xs text-brand-gray mb-4 font-light tracking-widest" data-ja="イチオシ珈琲" data-zh="招牌特調">イチオシ珈琲</p>
+                    <p class="text-sm text-brand-gray leading-relaxed mb-6 font-light min-h-[4rem]" data-ja="当店自慢のバスクチーズケーキに合わせてブレンド" data-zh="專為搭配本店招牌巴斯克乳酪蛋糕調配">当店自慢のバスクチーズケーキに合わせてブレンド</p>
+                    <div class="text-xs text-brand-navy/70 border-t border-brand-sand pt-4 flex flex-col gap-2 font-light tracking-widest">
+                        <div class="flex justify-between"><span data-ja="香り" data-zh="香氣">香り</span><span>●●●●○</span></div>
+                        <div class="flex justify-between"><span data-ja="酸味" data-zh="酸度">酸味</span><span>●●○○○</span></div>
+                        <div class="flex justify-between"><span data-ja="甘み" data-zh="甜感">甘み</span><span>●●●○○</span></div>
+                        <div class="flex justify-between"><span data-ja="苦味" data-zh="苦韻">苦味</span><span>●●●●●</span></div>
+                        <div class="flex justify-between"><span data-ja="コク" data-zh="醇厚">コク</span><span>●●●○○</span></div>
+                    </div>
+                </div>
+
+                <div class="coffee-card bg-white p-8 rounded border border-brand-sand shadow-sm transition-all duration-300" data-tag="morning">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-brand-accent text-xs font-medium tracking-widest"><i class="fa-solid fa-bolt mr-1"></i> <span data-ja="シャキッとしたい" data-zh="想提神醒腦">シャキッとしたい</span></span>
+                        <span class="text-sm font-medium text-brand-navy">¥550</span>
+                    </div>
+                    <h4 class="font-medium text-brand-navy text-xl mb-1 tracking-wider" data-ja="ブライトブレンド" data-zh="明亮特調">ブライトブレンド</h4>
+                    <p class="text-xs text-brand-gray mb-4 font-light tracking-widest" data-ja="酸味を感じたい" data-zh="喜歡果酸風味">酸味を感じたい</p>
+                    <p class="text-sm text-brand-gray leading-relaxed mb-6 font-light min-h-[4rem]" data-ja="フルーティーな香りと心地よい酸味、奥から感じる自然な甘みが調和した爽快感抜群のブレンド。" data-zh="果香、愉悅酸度與尾韻自然甜感交織的清爽配方。">フルーティーな香りと心地よい酸味、奥から感じる自然な甘みが調和した爽快感抜群のブレンド。</p>
+                    <div class="text-xs text-brand-navy/70 border-t border-brand-sand pt-4 flex flex-col gap-2 font-light tracking-widest">
+                        <div class="flex justify-between"><span data-ja="香り" data-zh="香氣">香り</span><span>●●●●●</span></div>
+                        <div class="flex justify-between"><span data-ja="酸味" data-zh="酸度">酸味</span><span>●○○○○</span></div>
+                        <div class="flex justify-between"><span data-ja="甘み" data-zh="甜感">甘み</span><span>●●●○○</span></div>
+                        <div class="flex justify-between"><span data-ja="苦味" data-zh="苦韻">苦味</span><span>●●●○○</span></div>
+                        <div class="flex justify-between"><span data-ja="コク" data-zh="醇厚">コク</span><span>●●●○○</span></div>
+                    </div>
+                </div>
+
+                <div class="coffee-card bg-white p-8 rounded border border-brand-sand shadow-sm transition-all duration-300" data-tag="standard">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-brand-accent text-xs font-medium tracking-widest"><i class="fa-solid fa-mug-hot mr-1"></i> <span data-ja="ラテを飲むなら" data-zh="想喝拿鐵">ラテを飲むなら</span></span>
+                        <span class="text-sm font-medium text-brand-navy">¥580</span>
+                    </div>
+                    <h4 class="font-medium text-brand-navy text-xl mb-1 tracking-wider">UPLIFTING</h4>
+                    <p class="text-xs text-brand-gray mb-4 font-light tracking-widest" data-ja="ラテ専用" data-zh="拿鐵專用">ラテ専用</p>
+                    <p class="text-sm text-brand-gray leading-relaxed mb-6 font-light min-h-[4rem]" data-ja="ミルクの甘みとコーヒーの芳醇な香りが溶け合う、心浮き立つようなコク深い黄金比の味わい。" data-zh="奶甜與醇香融合，令人心情愉悅的黃金比例拿鐵。">ミルクの甘みとコーヒーの芳醇な香りが溶け合う、心浮き立つようなコク深い黄金比の味わい。</p>
+                    <div class="text-xs text-brand-navy/70 border-t border-brand-sand pt-4 flex flex-col gap-2 font-light tracking-widest">
+                        <div class="flex justify-between"><span data-ja="香り" data-zh="香氣">香り</span><span>●●●○○</span></div>
+                        <div class="flex justify-between"><span data-ja="酸味" data-zh="酸度">酸味</span><span>●●●○○</span></div>
+                        <div class="flex justify-between"><span data-ja="甘み" data-zh="甜感">甘み</span><span>●●●○○</span></div>
+                        <div class="flex justify-between"><span data-ja="苦味" data-zh="苦韻">苦味</span><span>●●●○○</span></div>
+                        <div class="flex justify-between"><span data-ja="コク" data-zh="醇厚">コク</span><span>●●●○○</span></div>
+                    </div>
+                </div>
+
+                <div class="coffee-card bg-white p-8 rounded border border-brand-sand shadow-sm transition-all duration-300" data-tag="bitter">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-brand-accent text-xs font-medium tracking-widest"><i class="fa-solid fa-feather mr-1"></i> <span data-ja="ダンディーな気分" data-zh="沉穩大人感">ダンディーな気分</span></span>
+                        <span class="text-sm font-medium text-brand-navy">¥550</span>
+                    </div>
+                    <h4 class="font-medium text-brand-navy text-xl mb-1 tracking-wider" data-ja="ビターロースト" data-zh="深焙苦韻">ビターロースト</h4>
+                    <p class="text-xs text-brand-gray mb-4 font-light tracking-widest" data-ja="唯一の深煎り" data-zh="唯一深烘焙">唯一の深煎り</p>
+                    <p class="text-sm text-brand-gray leading-relaxed mb-6 font-light min-h-[4rem]" data-ja="香ばしいロースト香と引き締まった苦味の奥に、確かな甘みを感じる本格派のための深煎り。" data-zh="焙香與俐落苦韻深處透出甘甜，為講究風味者準備的深焙。">香ばしいロースト香と引き締まった苦味の奥に、確かな甘みを感じる本格派のための深煎り。</p>
+                    <div class="text-xs text-brand-navy/70 border-t border-brand-sand pt-4 flex flex-col gap-2 font-light tracking-widest">
+                        <div class="flex justify-between"><span data-ja="香り" data-zh="香氣">香り</span><span>●●○○○</span></div>
+                        <div class="flex justify-between"><span data-ja="酸味" data-zh="酸度">酸味</span><span>●●●●○</span></div>
+                        <div class="flex justify-between"><span data-ja="甘み" data-zh="甜感">甘み</span><span>●●●●○</span></div>
+                        <div class="flex justify-between"><span data-ja="苦味" data-zh="苦韻">苦味</span><span>●●●●○</span></div>
+                        <div class="flex justify-between"><span data-ja="コク" data-zh="醇厚">コク</span><span>●●●○○</span></div>
+                    </div>
+                </div>
+
+                <div class="coffee-card bg-white p-8 rounded border border-brand-sand shadow-sm transition-all duration-300" data-tag="evening">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-brand-accent text-xs font-medium tracking-widest"><i class="fa-solid fa-moon mr-1"></i> <span data-ja="一日の終わりに" data-zh="一日尾聲">一日の終わりに</span></span>
+                        <span class="text-sm font-medium text-brand-navy">¥550</span>
+                    </div>
+                    <h4 class="font-medium text-brand-navy text-xl mb-1 tracking-wider" data-ja="花結び（はなむすび）" data-zh="花結（Hanamusubi）">花結び（はなむすび）</h4>
+                    <p class="text-xs text-brand-gray mb-4 font-light tracking-widest" data-ja="華やかな香りと甘み" data-zh="華麗香氣與甜感">華やかな香りと甘み</p>
+                    <p class="text-sm text-brand-gray leading-relaxed mb-6 font-light min-h-[4rem]" data-ja="ほっと落ち着いて旅の思い出に浸りたい時間に。" data-zh="適合放鬆沉澱、細細回味旅程記憶的時光。">ほっと落ち着いて旅の思い出に浸りたい時間に。</p>
+                    <div class="text-xs text-brand-navy/70 border-t border-brand-sand pt-4 flex flex-col gap-2 font-light tracking-widest">
+                        <div class="flex justify-between"><span data-ja="香り" data-zh="香氣">香り</span><span>●●●○○</span></div>
+                        <div class="flex justify-between"><span data-ja="酸味" data-zh="酸度">酸味</span><span>●●○○○</span></div>
+                        <div class="flex justify-between"><span data-ja="甘み" data-zh="甜感">甘み</span><span>●●●●●</span></div>
+                        <div class="flex justify-between"><span data-ja="苦味" data-zh="苦韻">苦味</span><span>●●●○○</span></div>
+                        <div class="flex justify-between"><span data-ja="コク" data-zh="醇厚">コク</span><span>●●●●○</span></div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -769,7 +890,10 @@
             const navLinks = document.getElementById('nav-links');
             const mobileMenuBtn = document.getElementById('mobile-menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
-            const langBtn = document.getElementById('lang-toggle');
+            const langBtns = [
+                document.getElementById('lang-toggle'),
+                document.getElementById('lang-toggle-mobile')
+            ].filter(Boolean);
 
             window.addEventListener('scroll', () => {
                 if (window.scrollY > 50) {
@@ -777,33 +901,59 @@
                     header.classList.remove('py-4');
                     logo.classList.replace('text-white', 'text-brand-navy');
                     if (logoSub) logoSub.classList.replace('text-white/70', 'text-brand-gray');
-                    navLinks.classList.replace('text-white', 'text-brand-navy');
+                    if (navLinks) navLinks.classList.replace('text-white', 'text-brand-navy');
                     if (mobileMenuBtn) mobileMenuBtn.classList.replace('text-white', 'text-brand-navy');
-                    langBtn.classList.replace('text-white', 'text-brand-navy');
-                    langBtn.classList.replace('border-white/60', 'border-brand-navy/40');
+                    langBtns.forEach(btn => {
+                        btn.classList.replace('text-white', 'text-brand-navy');
+                        btn.classList.replace('border-white/60', 'border-brand-navy/40');
+                    });
                 } else {
                     header.classList.remove('bg-white', 'shadow-md', 'py-2');
                     header.classList.add('py-4');
                     logo.classList.replace('text-brand-navy', 'text-white');
                     if (logoSub) logoSub.classList.replace('text-brand-gray', 'text-white/70');
-                    navLinks.classList.replace('text-brand-navy', 'text-white');
+                    if (navLinks) navLinks.classList.replace('text-brand-navy', 'text-white');
                     if (mobileMenuBtn) mobileMenuBtn.classList.replace('text-brand-navy', 'text-white');
-                    langBtn.classList.replace('text-brand-navy', 'text-white');
-                    langBtn.classList.replace('border-brand-navy/40', 'border-white/60');
+                    langBtns.forEach(btn => {
+                        btn.classList.replace('text-brand-navy', 'text-white');
+                        btn.classList.replace('border-brand-navy/40', 'border-white/60');
+                    });
                 }
             });
 
             let currentLang = 'ja';
-            if (langBtn) {
-                langBtn.addEventListener('click', () => {
+            langBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
                     currentLang = currentLang === 'ja' ? 'zh' : 'ja';
                     document.querySelectorAll('[data-ja][data-zh]').forEach(el => {
                         el.innerHTML = el.getAttribute(`data-${currentLang}`);
                     });
-                    langBtn.textContent = currentLang === 'ja' ? '繁體中文' : '日本語';
+                    langBtns.forEach(b => {
+                        b.textContent = currentLang === 'ja' ? '繁體中文' : '日本語';
+                    });
                     document.documentElement.lang = currentLang === 'ja' ? 'ja' : 'zh-Hant';
                 });
-            }
+            });
+
+            // 珈琲案内フィルター機能
+            const filterBtns = document.querySelectorAll('#coffee-filters .filter-btn');
+            const coffeeCards = document.querySelectorAll('#coffee-cards-grid .coffee-card');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.getAttribute('data-filter');
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    coffeeCards.forEach(card => {
+                        const tag = card.getAttribute('data-tag');
+                        if (filter === 'all' || tag === filter) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
 
             if (mobileMenuBtn && mobileMenu) {
                 mobileMenuBtn.addEventListener('click', () => {
