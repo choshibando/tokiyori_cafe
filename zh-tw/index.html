@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOKIYORI cafe｜千葉銚子・外川海邊咖啡廳（無麩質咖哩・手作甜點）</title>
+    <meta name="description" content="位於千葉縣銚子市外川的海邊咖啡廳「TOKIYORI cafe」。距離銚子電鐵外川站步行5分鐘。提供無麩質肉末咖哩、無白糖巴斯克乳酪蛋糕、手沖咖啡與低咖啡因飲品，全席禁菸並附設專用停車位（4格）。2樓設有海景旅宿「moyai_舫」。">
+
+    <!-- 言語ペア指定 (hreflang) -->
+    <link rel="alternate" hreflang="ja" href="https://choshibando.github.io/tokiyori_cafe/" />
+    <link rel="alternate" hreflang="zh-Hant-TW" href="https://choshibando.github.io/tokiyori_cafe/zh-tw/" />
+    <link rel="alternate" hreflang="x-default" href="https://choshibando.github.io/tokiyori_cafe/" />
+
+    <!-- OGP (SNSシェア設定) -->
+    <meta property="og:url" content="https://choshibando.github.io/tokiyori_cafe/zh-tw/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="TOKIYORI cafe｜千葉銚子・外川海邊咖啡廳">
+    <meta property="og:description" content="在銚子外川的海邊享受緩慢時光。提供無麩質咖哩、無白糖手作甜點與嚴選咖啡。">
+    <meta property="og:site_name" content="TOKIYORI cafe">
+    <meta property="og:image" content="https://choshibando.github.io/tokiyori_cafe/toki.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#1A2E40',
+                            sand: '#F4EBE1',
+                            accent: '#D4AF37',
+                            gray: '#4A5568',
+                            light: '#FAF7F2'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+</head>
+<body class="font-serif bg-brand-light text-brand-navy antialiased">
+
+    <!-- ヘッダー -->
+    <header class="fixed w-full top-0 z-50 transition-all duration-300" id="header">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-left">
+                <a href="#" class="text-xl md:text-2xl font-serif font-medium text-white tracking-[0.2em]" id="logo">TOKIYORI</a>
+                <p class="text-[9px] text-white/70 tracking-[0.3em] uppercase hidden md:block mt-0.5" id="logo-sub">cafe & dining</p>
+            </div>
+
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-white tracking-widest" id="nav-links">
+                <a href="#story" class="hover:text-brand-accent transition">品牌故事</a>
+                <a href="#owner" class="hover:text-brand-accent transition">店長動態</a>
+                <a href="#menu" class="hover:text-brand-accent transition">精選菜單</a>
+                <a href="#hotel" class="hover:text-brand-accent transition">2樓旅宿</a>
+                <a href="#access" class="hover:text-brand-accent transition">交通與停車</a>
+                <a href="../" class="border border-current px-3 py-1 rounded-full text-xs tracking-widest hover:bg-brand-accent hover:border-brand-accent hover:text-white transition">日本語</a>
+            </nav>
+
+            <div class="flex items-center gap-4 md:hidden">
+                <a href="../" class="border border-white/70 text-white px-2.5 py-1 rounded-full text-[11px] tracking-widest" id="lang-btn-mobile">日本語</a>
+                <button class="text-white focus:outline-none" id="mobile-menu-btn" aria-label="選單">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="md:hidden hidden bg-brand-navy w-full absolute top-full left-0 border-t border-white/10 shadow-xl" id="mobile-menu">
+            <div class="flex flex-col text-center py-4 text-white text-sm tracking-widest">
+                <a href="#story" class="py-3 hover:text-brand-accent">品牌故事</a>
+                <a href="#owner" class="py-3 hover:text-brand-accent">店長動態</a>
+                <a href="#menu" class="py-3 hover:text-brand-accent">精選菜單</a>
+                <a href="#hotel" class="py-3 hover:text-brand-accent">2樓旅宿</a>
+                <a href="#access" class="py-3 hover:text-brand-accent">交通與停車</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ファーストビュー (Hero) -->
+    <section class="h-screen flex flex-col justify-center items-center text-center px-6 relative overflow-hidden bg-brand-navy bg-cover bg-center" style="background-image: url('../toki.jpg');">
+        <div class="absolute inset-0 bg-brand-navy/50 z-10"></div>
+        <div class="relative z-20 flex flex-col items-center w-full">
+            <p class="text-brand-accent text-xs md:text-sm font-bold tracking-[0.2em] mb-4 uppercase fade-in" style="transition-delay: 0.2s;">Choshi Tokawa Coast</p>
+            <h1 class="text-white text-[22px] sm:text-3xl md:text-4xl lg:text-5xl font-serif font-light tracking-[0.15em] leading-loose md:leading-relaxed mb-6 fade-in drop-shadow-lg w-full" style="transition-delay: 0.4s;">
+                與海相伴的緩慢時光。<br>
+                <span class="block sm:inline-block mt-2 md:mt-4 text-[18px] sm:text-2xl md:text-4xl lg:text-5xl">在外川度過特別的咖啡午後。</span>
+            </h1>
+            <p class="text-white/90 text-[13px] sm:text-sm md:text-base max-w-2xl mx-auto leading-loose fade-in drop-shadow-md px-2" style="transition-delay: 0.6s;">
+                位於日本本州最東端、靜謐的漁村小鎮「外川」。<br>
+                聽著海浪聲，伴隨迷人咖啡香，在這裡享受一段身心放鬆的大人系休憩時光。
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 mt-10 w-full max-w-[240px] sm:max-w-none mx-auto sm:justify-center fade-in" style="transition-delay: 0.8s;">
+                <a href="#menu" class="border border-white/50 bg-brand-navy/40 hover:bg-brand-navy text-white px-6 py-3.5 sm:py-3 rounded shadow hover:shadow-lg tracking-widest text-sm transition duration-300 backdrop-blur-sm w-full sm:w-auto">精選菜單</a>
+                <a href="#access" class="border border-white/50 bg-white/10 hover:bg-white hover:text-brand-navy text-white px-6 py-3.5 sm:py-3 rounded shadow hover:shadow-lg tracking-widest text-sm transition duration-300 backdrop-blur-sm w-full sm:w-auto">交通與停車</a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce fade-in z-20" style="transition-delay: 1.2s;">
+            <a href="#story" class="text-white/70 hover:text-white transition" aria-label="向下捲動">
+                <i class="fa-solid fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 品牌故事 (STORY) -->
+    <section id="story" class="py-24 bg-white px-6">
+        <div class="container mx-auto max-w-4xl fade-in">
+            <div class="text-center mb-14">
+                <span class="text-brand-accent text-xs font-bold tracking-[0.2em] uppercase block mb-2">Concept & Story</span>
+                <h2 class="text-2xl md:text-3xl font-medium text-brand-navy tracking-widest">「TOKIYORI」的三個心願</h2>
+            </div>
+            <p class="text-sm md:text-base text-brand-gray leading-loose font-light text-center max-w-2xl mx-auto mb-12">
+                TOKIYORI cafe 承襲了外川漁港過去備受在地人喜愛的名店「Karakoya（カラコヤ）」的記憶與精神，希望打造一個讓旅人與當地人自然交會、充滿溫度的海邊據點。
+            </p>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-brand-light p-7 border border-brand-sand rounded-sm">
+                    <p class="text-brand-accent text-xs font-bold tracking-widest mb-2">01. 時「より」</p>
+                    <h3 class="text-lg font-medium text-brand-navy mb-3 tracking-widest">比日常更濃厚的時光</h3>
+                    <p class="text-sm text-brand-gray leading-loose font-light">希望來訪的每位旅人，都能在這裡度過一段比平時更加深刻、珍貴的咖啡時光。</p>
+                </div>
+                <div class="bg-brand-light p-7 border border-brand-sand rounded-sm">
+                    <p class="text-brand-accent text-xs font-bold tracking-widest mb-2">02. 時「寄り」</p>
+                    <h3 class="text-lg font-medium text-brand-navy mb-3 tracking-widest">隨時陪伴在你身邊</h3>
+                    <p class="text-sm text-brand-gray leading-loose font-light">無論是一人靜靜閱讀、享受美食，或與重要的人同行，都能成為溫柔貼近您心靈的地方。</p>
+                </div>
+                <div class="bg-brand-light p-7 border border-brand-sand rounded-sm">
+                    <p class="text-brand-accent text-xs font-bold tracking-widest mb-2">03. 時「折」</p>
+                    <h3 class="text-lg font-medium text-brand-navy mb-3 tracking-widest">偶爾想起這片海</h3>
+                    <p class="text-sm text-brand-gray leading-loose font-light">期待在日常的某個瞬間，您會「偶爾」想起這座外川海邊的小咖啡廳，再次回來看看海。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 店長動態：台灣街頭演唱計畫 (Owner's Activity) -->
+    <section id="owner" class="py-20 bg-brand-light border-t border-b border-brand-sand px-6">
+        <div class="container mx-auto max-w-4xl fade-in">
+            <div class="bg-white border border-brand-sand p-8 md:p-12 rounded-sm shadow-sm text-center md:text-left">
+                <span class="text-brand-accent text-xs font-bold tracking-[0.2em] uppercase block mb-2">Owner's Activity</span>
+                <h2 class="text-xl md:text-2xl font-medium text-brand-navy tracking-widest mb-5">店長動態 — 台灣街頭演唱計畫</h2>
+                <p class="text-sm md:text-base text-brand-gray leading-loose font-light mb-8">
+                    店長谷川晃熙（Teruki）同時也是一名日本創作歌手。目前正參與台灣巡迴街頭演唱企劃《走唱計劃白皮書3》，透過音樂連結日本與台灣的人們，將這份溫暖帶回千葉銚子的海邊小店。歡迎台灣的各位朋友來外川旅行時順道來喝杯咖啡！
+                </p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                    <a href="https://www.instagram.com/teruki710" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white px-5 py-2.5 text-xs tracking-widest transition rounded-sm">
+                        <i class="fa-brands fa-instagram"></i> 店長 Instagram (@teruki710)
+                    </a>
+                    <a href="https://www.instagram.com/liveonthestreet2024" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-brand-accent text-brand-navy hover:bg-brand-accent hover:text-white px-5 py-2.5 text-xs tracking-widest transition rounded-sm">
+                        <i class="fa-brands fa-instagram"></i> 走唱計劃官方 (@liveonthestreet2024)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 精選菜單 (MENU) -->
+    <section id="menu" class="py-24 bg-white px-6">
+        <div class="container mx-auto max-w-4xl fade-in">
+            <div class="text-center mb-14">
+                <span class="text-brand-accent text-xs font-bold tracking-[0.2em] uppercase block mb-2">Menu</span>
+                <h2 class="text-2xl md:text-3xl font-medium text-brand-navy tracking-widest mb-4">精選菜單</h2>
+                <p class="text-sm text-brand-gray font-light">主打無麩質咖哩、無白糖與無明膠手作甜點，以及多款手沖與低咖啡因咖啡。<br>午餐時段：11:00 〜 14:00（價格皆為含稅價）</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Rice -->
+                <details class="group border border-brand-sand bg-brand-light rounded-sm overflow-hidden" open>
+                    <summary class="flex justify-between items-center cursor-pointer list-none p-5 md:p-6 text-brand-navy font-medium tracking-widest hover:bg-brand-sand/40 transition">
+                        <span>飯類 Rice <span class="text-xs font-light text-brand-gray ml-2">（無麩質推薦）</span></span>
+                        <span class="text-brand-accent transition-transform duration-300 group-open:rotate-45"><i class="fa-solid fa-plus"></i></span>
+                    </summary>
+                    <div class="p-6 pt-2 border-t border-brand-sand bg-white">
+                        <div class="flex justify-between items-baseline mb-2">
+                            <h3 class="text-base md:text-lg font-medium text-brand-navy">特製肉末咖哩（テルキーマカレー）</h3>
+                            <span class="font-medium text-brand-navy">¥1,300</span>
+                        </div>
+                        <p class="text-xs md:text-sm text-brand-gray font-light leading-relaxed">
+                            <span class="inline-block border border-brand-navy text-brand-navy text-[11px] px-2 py-0.5 mr-2 mb-1">無麩質</span>
+                            完全不使用小麥粉，帶有溫潤甘甜與柔和辛香料的招牌咖哩。這道料理正是 TOKIYORI cafe 誕生的起點。
+                        </p>
+                        <p class="text-xs text-brand-gray mt-2">※ 可加價大碗 ＋¥200</p>
+                    </div>
+                </details>
+
+                <!-- Pasta -->
+                <details class="group border border-brand-sand bg-brand-light rounded-sm overflow-hidden">
+                    <summary class="flex justify-between items-center cursor-pointer list-none p-5 md:p-6 text-brand-navy font-medium tracking-widest hover:bg-brand-sand/40 transition">
+                        <span>義大利麵 Pasta</span>
+                        <span class="text-brand-accent transition-transform duration-300 group-open:rotate-45"><i class="fa-solid fa-plus"></i></span>
+                    </summary>
+                    <div class="p-6 pt-2 border-t border-brand-sand bg-white divide-y divide-brand-sand/60 text-sm">
+                        <div class="py-3.5 flex justify-between items-baseline">
+                            <div><span class="font-medium text-brand-navy">本週限定義大利麵</span><p class="text-xs text-brand-gray font-light mt-1">食材每週更換，請查看店內黑板</p></div>
+                            <span class="text-xs text-brand-gray">依黑板標示</span>
+                        </div>
+                        <div class="py-3.5 flex justify-between items-baseline">
+                            <div><span class="font-medium text-brand-navy">濃厚培根蛋奶麵</span><p class="text-xs text-brand-gray font-light mt-1">應顧客敲碗回歸，蒜香濃郁</p></div>
+                            <span class="font-medium text-brand-navy">¥1,200</span>
+                        </div>
+                        <div class="py-3.5 flex justify-between items-baseline">
+                            <div><span class="font-medium text-brand-navy">熟番茄香辣義大利麵</span><p class="text-xs text-brand-gray font-light mt-1">番茄甘甜與微辣辣椒油的人氣口味</p></div>
+                            <span class="font-medium text-brand-navy">¥980</span>
+                        </div>
+                        <div class="py-3.5 flex justify-between items-baseline">
+                            <div><span class="font-medium text-brand-navy">經典拿坡里義大利麵</span><p class="text-xs text-brand-gray font-light mt-1">猶豫不決時的首選經典</p></div>
+                            <span class="font-medium text-brand-navy">¥860</span>
+                        </div>
+                        <div class="py-3.5 flex justify-between items-baseline">
+                            <div><span class="font-medium text-brand-navy">元祖明太子義大利麵</span></div>
+                            <span class="font-medium text-brand-navy">¥790</span>
+                        </div>
+                        <p class="pt-3 text-xs text-brand-gray">※ 可加價大碗 ＋¥200</p>
+                    </div>
+                </details>
+
+                <!-- Sweets -->
+                <details class="group border border-brand-sand bg-brand-light rounded-sm overflow-hidden">
+                    <summary class="flex justify-between items-center cursor-pointer list-none p-5 md:p-6 text-brand-navy font-medium tracking-widest hover:bg-brand-sand/40 transition">
+                        <span>手作甜點 Sweets <span class="text-xs font-light text-brand-gray ml-2">（無白糖・無明膠）</span></span>
+                        <span class="text-brand-accent transition-transform duration-300 group-open:rotate-45"><i class="fa-solid fa-plus"></i></span>
+                    </summary>
+                    <div class="p-6 pt-2 border-t border-brand-sand bg-white divide-y divide-brand-sand/60 text-sm">
+                        <div class="py-3.5 flex justify-between items-baseline">
+                            <div>
+                                <span class="font-medium text-brand-navy">巴斯克乳酪蛋糕</span>
+                                <p class="text-xs text-brand-gray font-light mt-1"><span class="inline-block border border-brand-navy text-brand-navy text-[10px] px-1.5 py-0.5 mr-1.5">無白糖</span>店內手工製作的人氣甜點</p>
+                            </div>
+                            <span class="font-medium text-brand-navy">¥580</span>
+                        </div>
+                        <div class="py-3.5 flex justify-between items-baseline">
+                            <div>
+                                <span class="font-medium text-brand-navy">懷舊傳統布丁</span>
+                                <p class="text-xs text-brand-gray font-light mt-1"><span class="inline-block border border-brand-navy text-brand-navy text-[10px] px-1.5 py-0.5 mr-1.5">無明膠</span>使用蔗糖，口感柔和甘甜</p>
+                            </div>
+                            <span class="font-medium text-brand-navy">¥390</span>
+                        </div>
+                        <div class="py-3.5 flex justify-between items-baseline">
+                            <div><span class="font-medium text-brand-navy">本月限定甜點</span><p class="text-xs text-brand-gray font-light mt-1">請查看店內黑板介紹</p></div>
+                            <span class="text-xs text-brand-gray">依黑板標示</span>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Coffee -->
+                <details class="group border border-brand-sand bg-brand-light rounded-sm overflow-hidden">
+                    <summary class="flex justify-between items-center cursor-pointer list-none p-5 md:p-6 text-brand-navy font-medium tracking-widest hover:bg-brand-sand/40 transition">
+                        <span>咖啡 Coffee <span class="text-xs font-light text-brand-gray ml-2">（含低咖啡因）</span></span>
+                        <span class="text-brand-accent transition-transform duration-300 group-open:rotate-45"><i class="fa-solid fa-plus"></i></span>
+                    </summary>
+                    <div class="p-6 pt-2 border-t border-brand-sand bg-white text-sm space-y-4">
+                        <div>
+                            <h3 class="font-medium text-brand-navy border-b border-brand-sand pb-1 mb-2">手沖 / 冰咖啡 / 熱咖啡</h3>
+                            <p class="text-xs text-brand-gray font-light leading-relaxed">
+                                水出し冰釀 ¥550 ｜ 香氣濃郁 ¥550 ｜ 醇厚苦韻 ¥550 ｜ 平衡順口 ¥520 ｜ 清爽果酸 ¥550
+                            </p>
+                        </div>
+                        <div class="flex justify-between items-baseline border-b border-brand-sand/60 pb-2">
+                            <div><span class="font-medium text-brand-navy">TOKIYORI 原創配方（法式濾壓）</span><p class="text-xs text-brand-gray font-light">專為搭配巴斯克乳酪蛋糕調整的配方</p></div>
+                            <span class="font-medium text-brand-navy">¥580</span>
+                        </div>
+                        <div class="flex justify-between items-baseline border-b border-brand-sand/60 pb-2">
+                            <span class="font-medium text-brand-navy">拿鐵（咖啡濃厚 / 奶香濃厚）</span>
+                            <span class="font-medium text-brand-navy">¥580</span>
+                        </div>
+                        <div class="flex justify-between items-baseline">
+                            <div><span class="font-medium text-brand-navy">低咖啡因（Decaf）</span><p class="text-xs text-brand-gray font-light">孕婦與哺乳期媽媽也能安心享用</p></div>
+                            <span class="font-medium text-brand-navy">冰/熱 ¥600｜拿鐵 ¥650</span>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2樓旅宿 (HOTEL) -->
+    <section id="hotel" class="py-24 bg-brand-navy text-white px-6 fade-in">
+        <div class="container mx-auto max-w-4xl text-center">
+            <span class="text-brand-accent text-xs font-bold tracking-[0.2em] block mb-4 uppercase">2F HOTEL</span>
+            <h2 class="text-2xl md:text-3xl font-medium mb-6 tracking-widest leading-relaxed">
+                moyai_舫<br class="md:hidden">
+                <span class="text-base md:text-xl font-light text-white/80">～停泊於漁港的旅人據點～</span>
+            </h2>
+            <p class="text-white/80 text-sm md:text-base leading-loose max-w-2xl mx-auto mb-10 font-light tracking-widest">
+                TOKIYORI 咖啡廳的2樓，是能眺望外川漁港與太平洋海景的質感住宿空間。推薦給想在銚子放慢腳步、深度體驗港町風情的旅人。
+            </p>
+            <a href="https://www.booking.com/hotel/jp/1zu-xian-ding-moyai-fang-hai-gamu-noqian.ja.html" target="_blank" rel="noopener noreferrer" class="inline-block border border-brand-accent bg-brand-accent/10 hover:bg-brand-accent text-white hover:text-brand-navy font-medium px-8 py-4 transition tracking-widest text-sm rounded-sm">
+                查看房型與預約住宿
+            </a>
+        </div>
+    </section>
+
+    <!-- 交通與停車 (ACCESS & PARKING) -->
+    <section id="access" class="py-24 bg-white px-6">
+        <div class="container mx-auto max-w-5xl fade-in">
+            <div class="text-center mb-14">
+                <span class="text-brand-accent text-xs font-bold tracking-[0.2em] uppercase block mb-2">Access & Information</span>
+                <h2 class="text-2xl md:text-3xl font-medium text-brand-navy tracking-widest mb-4">店舗資訊與交通</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-10 mb-12">
+                <!-- 基本情報表（AI検索・旅行者向け構造化） -->
+                <div class="bg-brand-light border border-brand-sand p-7 md:p-8 rounded-sm">
+                    <h3 class="text-lg font-medium text-brand-navy mb-5 tracking-widest border-b border-brand-sand pb-3">基本資訊</h3>
+                    <dl class="divide-y divide-brand-sand/70 text-xs md:text-sm">
+                        <div class="py-3 grid grid-cols-3 gap-2">
+                            <dt class="text-brand-gray font-medium">地址</dt>
+                            <dd class="col-span-2 text-brand-navy">〒288-0014 千葉縣銚子市外川町1-10855-5</dd>
+                        </div>
+                        <div class="py-3 grid grid-cols-3 gap-2">
+                            <dt class="text-brand-gray font-medium">交通方式</dt>
+                            <dd class="col-span-2 text-brand-navy">銚子電鐵「外川站」步行約 5 分鐘</dd>
+                        </div>
+                        <div class="py-3 grid grid-cols-3 gap-2">
+                            <dt class="text-brand-gray font-medium">營業時間</dt>
+                            <dd class="col-span-2 text-brand-navy">11:00 〜 17:00（L.O. 16:30）<br><span class="text-xs text-brand-gray">午餐供應：11:00 〜 14:00</span></dd>
+                        </div>
+                        <div class="py-3 grid grid-cols-3 gap-2">
+                            <dt class="text-brand-gray font-medium">公休日</dt>
+                            <dd class="col-span-2 text-brand-navy">每週三、四</dd>
+                        </div>
+                        <div class="py-3 grid grid-cols-3 gap-2">
+                            <dt class="text-brand-gray font-medium">座位與吸菸</dt>
+                            <dd class="col-span-2 text-brand-navy">共 16 席（店內全席禁菸；戶外長椅下方備有菸灰缸）</dd>
+                        </div>
+                        <div class="py-3 grid grid-cols-3 gap-2">
+                            <dt class="text-brand-gray font-medium">付款方式</dt>
+                            <dd class="col-span-2 text-brand-navy">現金、信用卡、電子支付、QR Code 行動支付</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <!-- 停車資訊 -->
+                <div class="bg-brand-light border border-brand-sand p-7 md:p-8 rounded-sm">
+                    <h3 class="text-lg font-medium text-brand-navy mb-5 tracking-widest border-b border-brand-sand pb-3">自駕停車資訊（共 4 格專用）</h3>
+                    <div class="space-y-4 text-xs md:text-sm text-brand-gray leading-relaxed font-light">
+                        <p><strong class="text-brand-navy font-medium">① 店舖後方：</strong> 2 格專用停車位</p>
+                        <p><strong class="text-brand-navy font-medium">② 距離店舖約 80 公尺處：</strong> 2 格專用停車位</p>
+                        <p><strong class="text-brand-navy font-medium">③ 滿位時：</strong> 請利用外川漁港的共用停車場。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rounded border border-brand-sand overflow-hidden">
+                <iframe src="https://maps.google.co.jp/maps?output=embed&q=TOKIYORI+cafe,千葉県銚子市外川町1-10855-5&t=m&hl=zh-TW&z=18" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="mt-8 text-center">
+                <a href="https://maps.google.com/?q=千葉県銚子市外川町1-10855-5" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 bg-brand-navy text-white font-medium px-8 py-4 rounded-sm shadow hover:bg-brand-accent transition tracking-widest text-sm">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>開啟 Google 地圖導航</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 右下固定 Instagram ボタン -->
+    <a href="https://www.instagram.com/tokiyori_cafe" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="fixed bottom-6 right-6 z-50 bg-brand-accent text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-brand-navy hover:scale-110 transition-all duration-300">
+        <i class="fa-brands fa-instagram text-2xl"></i>
+    </a>
+
+    <!-- フッター -->
+    <footer class="bg-brand-navy text-white pt-16 pb-10 px-6 text-center">
+        <h2 class="text-2xl md:text-3xl font-serif font-light mb-5 tracking-[0.3em]">TOKIYORI</h2>
+        <p class="text-xs md:text-sm font-light text-brand-sand/80 leading-relaxed mb-6">
+            〒288-0014 千葉縣銚子市外川町1-10855-5<br>
+            營業時間 11:00 〜 17:00（L.O. 16:30）｜每週三、四公休
+        </p>
+        <p class="text-xs text-brand-sand/70 font-light mb-8">
+            座位預約或甜點預留，歡迎私訊官方 Instagram（@tokiyori_cafe）詢問。
+        </p>
+        <p class="text-[10px] text-brand-sand/40 tracking-widest">© 2026 TOKIYORI cafe. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const header = document.getElementById('header');
+            const logo = document.getElementById('logo');
+            const logoSub = document.getElementById('logo-sub');
+            const navLinks = document.getElementById('nav-links');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const langBtnMobile = document.getElementById('lang-btn-mobile');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('bg-white/95', 'backdrop-blur-md', 'shadow-sm');
+                    logo.classList.replace('text-white', 'text-brand-navy');
+                    if (logoSub) logoSub.classList.replace('text-white/70', 'text-brand-gray');
+                    navLinks.classList.replace('text-white', 'text-brand-navy');
+                    if (mobileMenuBtn) mobileMenuBtn.classList.replace('text-white', 'text-brand-navy');
+                    if (langBtnMobile) {
+                        langBtnMobile.classList.replace('text-white', 'text-brand-navy');
+                        langBtnMobile.classList.replace('border-white/70', 'border-brand-navy');
+                    }
+                } else {
+                    header.classList.remove('bg-white/95', 'backdrop-blur-md', 'shadow-sm');
+                    logo.classList.replace('text-brand-navy', 'text-white');
+                    if (logoSub) logoSub.classList.replace('text-brand-gray', 'text-white/70');
+                    navLinks.classList.replace('text-brand-navy', 'text-white');
+                    if (mobileMenuBtn) mobileMenuBtn.classList.replace('text-brand-navy', 'text-white');
+                    if (langBtnMobile) {
+                        langBtnMobile.classList.replace('text-brand-navy', 'text-white');
+                        langBtnMobile.classList.replace('border-brand-navy', 'border-white/70');
+                    }
+                }
+            });
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+                document.querySelectorAll('#mobile-menu a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('appear');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
